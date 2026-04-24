@@ -1,0 +1,1021 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SPARK — AI цитаты и шутки</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Crimson+Pro:ital,wght@0,300;0,400;0,500;1,300;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #07080d;
+    --s1: #0d0f18;
+    --s2: #131520;
+    --card: #0f1119;
+    --border: #1e2130;
+    --border2: #2a2d40;
+    --neon: #00f5c4;
+    --neon2: #ff4d6d;
+    --neon3: #7b61ff;
+    --gold: #ffd166;
+    --text: #e8eaf2;
+    --muted: #5a5d75;
+    --muted2: #3d4060;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Crimson Pro', serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+    cursor: default;
+  }
+
+  /* Ambient background */
+  .ambient {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+  }
+
+  .orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(120px);
+    animation: drift 20s ease-in-out infinite alternate;
+  }
+
+  .orb1 { width: 600px; height: 600px; background: rgba(0,245,196,0.06); top: -200px; left: -100px; animation-delay: 0s; }
+  .orb2 { width: 500px; height: 500px; background: rgba(255,77,109,0.05); bottom: -150px; right: -100px; animation-delay: -7s; }
+  .orb3 { width: 400px; height: 400px; background: rgba(123,97,255,0.05); top: 40%; left: 40%; animation-delay: -14s; }
+
+  @keyframes drift {
+    0% { transform: translate(0, 0) scale(1); }
+    100% { transform: translate(40px, 30px) scale(1.1); }
+  }
+
+  /* Scanlines */
+  body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background: repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0,0,0,0.015) 2px, rgba(0,0,0,0.015) 4px);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* ===== LAYOUT ===== */
+  .container {
+    position: relative;
+    z-index: 10;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 32px;
+  }
+
+  /* ===== HEADER ===== */
+  header {
+    position: relative;
+    z-index: 10;
+    padding: 48px 0 0;
+  }
+
+  .header-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 32px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .logo {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+  }
+
+  .logo-word {
+    font-family: 'Syne', sans-serif;
+    font-size: 32px;
+    font-weight: 800;
+    letter-spacing: -1px;
+    position: relative;
+  }
+
+  .logo-word span {
+    background: linear-gradient(90deg, var(--neon), var(--neon3));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .logo-dot {
+    width: 8px; height: 8px;
+    background: var(--neon);
+    border-radius: 50%;
+    display: inline-block;
+    margin-left: 4px;
+    animation: blink 2s ease-in-out infinite;
+    vertical-align: middle;
+    position: relative;
+    top: -10px;
+  }
+
+  @keyframes blink {
+    0%, 100% { opacity: 1; box-shadow: 0 0 8px var(--neon); }
+    50% { opacity: 0.3; box-shadow: none; }
+  }
+
+  .logo-tag {
+    font-family: 'Syne', sans-serif;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--muted);
+    border: 1px solid var(--border2);
+    padding: 4px 10px;
+    border-radius: 4px;
+  }
+
+  .header-badge {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(0,245,196,0.06);
+    border: 1px solid rgba(0,245,196,0.2);
+    padding: 8px 16px;
+    border-radius: 100px;
+    font-family: 'Syne', sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    color: var(--neon);
+    text-transform: uppercase;
+  }
+
+  .pulse-dot {
+    width: 6px; height: 6px;
+    background: var(--neon);
+    border-radius: 50%;
+    animation: pulseDot 1.5s ease-in-out infinite;
+  }
+
+  @keyframes pulseDot {
+    0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(0,245,196,0.4); }
+    50% { transform: scale(1.2); box-shadow: 0 0 0 6px rgba(0,245,196,0); }
+  }
+
+  /* ===== HERO PROMPT ===== */
+  .hero {
+    position: relative;
+    z-index: 10;
+    padding: 64px 0 48px;
+  }
+
+  .hero-label {
+    font-family: 'Syne', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 24px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .hero-label::before {
+    content: '';
+    display: block;
+    width: 24px;
+    height: 1px;
+    background: var(--muted2);
+  }
+
+  .hero-title {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(36px, 6vw, 72px);
+    font-weight: 800;
+    line-height: 1.05;
+    letter-spacing: -2px;
+    margin-bottom: 32px;
+  }
+
+  .hero-title .line2 {
+    background: linear-gradient(90deg, var(--neon) 0%, var(--gold) 50%, var(--neon2) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* ===== CONTROLS ===== */
+  .controls-panel {
+    position: relative;
+    z-index: 10;
+    background: var(--s1);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 28px;
+    margin-bottom: 40px;
+  }
+
+  .controls-panel::before {
+    content: '';
+    position: absolute;
+    inset: -1px;
+    border-radius: 20px;
+    background: linear-gradient(135deg, rgba(0,245,196,0.15), transparent 40%, rgba(123,97,255,0.1));
+    pointer-events: none;
+  }
+
+  .controls-row {
+    display: grid;
+    grid-template-columns: 1fr auto auto;
+    gap: 16px;
+    align-items: end;
+  }
+
+  @media (max-width: 700px) {
+    .controls-row { grid-template-columns: 1fr; }
+  }
+
+  .field-label {
+    font-family: 'Syne', sans-serif;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 10px;
+  }
+
+  .prompt-input {
+    width: 100%;
+    background: var(--card);
+    border: 1px solid var(--border2);
+    color: var(--text);
+    font-family: 'Crimson Pro', serif;
+    font-size: 16px;
+    padding: 14px 18px;
+    border-radius: 12px;
+    outline: none;
+    transition: all 0.3s ease;
+    resize: none;
+    height: 52px;
+  }
+
+  .prompt-input::placeholder { color: var(--muted); }
+  .prompt-input:focus { border-color: var(--neon); box-shadow: 0 0 0 3px rgba(0,245,196,0.1), 0 0 20px rgba(0,245,196,0.05); }
+
+  .type-select {
+    background: var(--card);
+    border: 1px solid var(--border2);
+    color: var(--text);
+    font-family: 'Syne', sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    padding: 14px 18px;
+    border-radius: 12px;
+    outline: none;
+    cursor: pointer;
+    transition: border-color 0.3s;
+    height: 52px;
+    appearance: none;
+    -webkit-appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%235a5d75' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 14px center;
+    padding-right: 36px;
+    min-width: 140px;
+  }
+
+  .type-select:focus { border-color: var(--neon); }
+  .type-select option { background: #0f1119; }
+
+  .gen-btn {
+    height: 52px;
+    padding: 0 32px;
+    background: linear-gradient(135deg, var(--neon), var(--neon3));
+    border: none;
+    border-radius: 12px;
+    color: #07080d;
+    font-family: 'Syne', sans-serif;
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    white-space: nowrap;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .gen-btn::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(255,255,255,0.2), transparent);
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+
+  .gen-btn:hover::before { opacity: 1; }
+  .gen-btn:hover { transform: translateY(-2px); box-shadow: 0 12px 40px rgba(0,245,196,0.4); }
+  .gen-btn:active { transform: translateY(0); }
+  .gen-btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; box-shadow: none; }
+
+  .quick-tags {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-top: 16px;
+    padding-top: 16px;
+    border-top: 1px solid var(--border);
+  }
+
+  .quick-tag {
+    background: none;
+    border: 1px solid var(--border2);
+    color: var(--muted);
+    font-family: 'Syne', sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    padding: 6px 14px;
+    border-radius: 100px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+  .quick-tag:hover { border-color: var(--neon3); color: var(--neon3); background: rgba(123,97,255,0.08); }
+
+  /* ===== LOADING ===== */
+  .loading-state {
+    display: none;
+    text-align: center;
+    padding: 60px 20px;
+  }
+
+  .loading-state.active { display: block; }
+
+  .loader-ring {
+    width: 60px;
+    height: 60px;
+    border: 2px solid var(--border2);
+    border-top-color: var(--neon);
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+    margin: 0 auto 20px;
+  }
+
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  .loading-text {
+    font-family: 'Syne', sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--muted);
+    animation: loadPulse 1.5s ease-in-out infinite;
+  }
+
+  @keyframes loadPulse { 0%,100%{opacity:0.4} 50%{opacity:1} }
+
+  /* ===== CARDS ===== */
+  #results { position: relative; z-index: 10; }
+
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 28px;
+  }
+
+  .section-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .section-count {
+    font-family: 'Syne', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    background: rgba(0,245,196,0.1);
+    color: var(--neon);
+    border: 1px solid rgba(0,245,196,0.2);
+    padding: 3px 10px;
+    border-radius: 100px;
+  }
+
+  .section-line {
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  .cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 20px;
+    margin-bottom: 60px;
+  }
+
+  .card-item {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 28px;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+    animation: cardReveal 0.5s ease backwards;
+  }
+
+  @keyframes cardReveal {
+    from { opacity: 0; transform: translateY(16px) scale(0.97); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+
+  .card-item::after {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 1px;
+    transition: all 0.3s;
+  }
+
+  .card-item.quote::after { background: linear-gradient(90deg, var(--gold), transparent); }
+  .card-item.joke::after { background: linear-gradient(90deg, var(--neon2), transparent); }
+
+  .card-item:hover {
+    transform: translateY(-5px) scale(1.01);
+    border-color: var(--border2);
+    box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+  }
+
+  .card-item.quote:hover { box-shadow: 0 20px 60px rgba(0,0,0,0.5), 0 0 40px rgba(255,209,102,0.06); }
+  .card-item.joke:hover { box-shadow: 0 20px 60px rgba(0,0,0,0.5), 0 0 40px rgba(255,77,109,0.06); }
+
+  .card-glow {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.3s;
+    border-radius: 16px;
+  }
+
+  .card-item.quote .card-glow { background: radial-gradient(circle at 0% 0%, rgba(255,209,102,0.06), transparent 60%); }
+  .card-item.joke .card-glow { background: radial-gradient(circle at 0% 0%, rgba(255,77,109,0.06), transparent 60%); }
+  .card-item:hover .card-glow { opacity: 1; }
+
+  .card-type-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-family: 'Syne', sans-serif;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    padding: 4px 12px;
+    border-radius: 4px;
+    margin-bottom: 20px;
+  }
+
+  .card-item.quote .card-type-badge { background: rgba(255,209,102,0.1); color: var(--gold); }
+  .card-item.joke .card-type-badge { background: rgba(255,77,109,0.1); color: var(--neon2); }
+
+  .card-content {
+    font-size: 17px;
+    line-height: 1.75;
+    color: var(--text);
+    margin-bottom: 20px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .card-item.quote .card-content {
+    font-style: italic;
+    font-weight: 300;
+  }
+
+  .card-item.quote .card-content::before {
+    content: '"';
+    font-family: 'Syne', sans-serif;
+    font-size: 80px;
+    color: rgba(255,209,102,0.08);
+    position: absolute;
+    top: -20px;
+    left: -10px;
+    line-height: 1;
+    pointer-events: none;
+  }
+
+  .card-meta {
+    font-family: 'Syne', sans-serif;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 20px;
+  }
+
+  .card-item.quote .card-meta { color: rgba(255,209,102,0.6); }
+
+  .card-divider {
+    height: 1px;
+    background: var(--border);
+    margin-bottom: 16px;
+  }
+
+  .card-actions {
+    display: flex;
+    gap: 8px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .act-btn {
+    flex: 1;
+    background: none;
+    border: 1px solid var(--border2);
+    color: var(--muted);
+    font-family: 'Syne', sans-serif;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 9px 0;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+  }
+
+  .act-btn:hover { border-color: var(--neon3); color: var(--neon3); background: rgba(123,97,255,0.08); }
+  .act-btn.liked { border-color: var(--neon2); color: var(--neon2); background: rgba(255,77,109,0.08); }
+  .act-btn.copied { border-color: var(--neon); color: var(--neon); background: rgba(0,245,196,0.08); }
+
+  /* ===== EMPTY / WELCOME ===== */
+  .welcome-state {
+    text-align: center;
+    padding: 80px 20px;
+    position: relative;
+    z-index: 10;
+  }
+
+  .welcome-icon {
+    font-size: 64px;
+    margin-bottom: 24px;
+    display: block;
+    animation: floatIcon 4s ease-in-out infinite;
+  }
+
+  @keyframes floatIcon {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-12px); }
+  }
+
+  .welcome-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 12px;
+  }
+
+  .welcome-sub {
+    font-size: 17px;
+    color: var(--muted);
+    line-height: 1.7;
+    max-width: 400px;
+    margin: 0 auto;
+  }
+
+  /* ===== ERROR ===== */
+  .error-msg {
+    background: rgba(255,77,109,0.08);
+    border: 1px solid rgba(255,77,109,0.25);
+    border-radius: 12px;
+    padding: 16px 20px;
+    color: var(--neon2);
+    font-family: 'Syne', sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    display: none;
+    margin-bottom: 24px;
+  }
+
+  .error-msg.active { display: block; }
+
+  /* ===== TOAST ===== */
+  .toast {
+    position: fixed;
+    bottom: 28px;
+    right: 28px;
+    background: var(--s2);
+    border: 1px solid var(--border2);
+    border-left: 3px solid var(--neon);
+    color: var(--text);
+    font-family: 'Syne', sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    padding: 14px 18px;
+    border-radius: 10px;
+    z-index: 1000;
+    opacity: 0;
+    transform: translateY(16px);
+    transition: all 0.3s ease;
+    pointer-events: none;
+    max-width: 280px;
+  }
+
+  .toast.show { opacity: 1; transform: translateY(0); }
+
+  /* ===== FOOTER ===== */
+  footer {
+    position: relative;
+    z-index: 10;
+    border-top: 1px solid var(--border);
+    padding: 32px;
+    text-align: center;
+  }
+
+  .footer-text {
+    font-family: 'Syne', sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--muted2);
+  }
+
+  .footer-text span { color: var(--neon); }
+</style>
+</head>
+<body>
+
+<div class="ambient">
+  <div class="orb orb1"></div>
+  <div class="orb orb2"></div>
+  <div class="orb orb3"></div>
+</div>
+
+<header>
+  <div class="header-inner">
+    <div class="logo">
+      <div class="logo-word"><span>SPARK</span><i class="logo-dot"></i></div>
+      <div class="logo-tag">AI · Цитаты · Шутки</div>
+    </div>
+    <div class="header-badge">
+      <div class="pulse-dot"></div>
+      Claude AI
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="container">
+    <div class="hero-label">Генерация контента</div>
+    <h1 class="hero-title">
+      Мудрость и смех<br>
+      <span class="line2">на один запрос</span>
+    </h1>
+  </div>
+</section>
+
+<div class="container">
+
+  <div class="controls-panel">
+    <div class="controls-row">
+      <div>
+        <div class="field-label">Тема или запрос</div>
+        <input
+          class="prompt-input"
+          type="text"
+          id="promptInput"
+          placeholder="Например: о жизни, о программировании, о любви..."
+          onkeydown="if(event.key==='Enter')generate()"
+        >
+      </div>
+      <div>
+        <div class="field-label">Тип</div>
+        <select class="type-select" id="typeSelect">
+          <option value="both">Всё вместе</option>
+          <option value="quote">Только цитаты</option>
+          <option value="joke">Только шутки</option>
+        </select>
+      </div>
+      <div>
+        <div class="field-label">&nbsp;</div>
+        <button class="gen-btn" id="genBtn" onclick="generate()">✦ Создать</button>
+      </div>
+    </div>
+    <div class="quick-tags">
+      <span style="font-family:'Syne',sans-serif;font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--muted2);display:flex;align-items:center;">Быстро:</span>
+      <button class="quick-tag" onclick="quickGen('о времени и судьбе')">⏳ Время</button>
+      <button class="quick-tag" onclick="quickGen('о программировании и технологиях')">💻 Код</button>
+      <button class="quick-tag" onclick="quickGen('о любви и отношениях')">❤️ Любовь</button>
+      <button class="quick-tag" onclick="quickGen('о деньгах и успехе')">💰 Успех</button>
+      <button class="quick-tag" onclick="quickGen('о философии и смысле жизни')">🧠 Философия</button>
+      <button class="quick-tag" onclick="quickGen('смешное о еде и кулинарии')">🍕 Еда</button>
+      <button class="quick-tag" onclick="quickGen('о музыке и творчестве')">🎵 Музыка</button>
+    </div>
+  </div>
+
+  <div class="error-msg" id="errorMsg"></div>
+  <div class="loading-state" id="loadingState">
+    <div class="loader-ring"></div>
+    <div class="loading-text" id="loadingText">Claude думает...</div>
+  </div>
+
+  <div id="results">
+    <div class="welcome-state" id="welcomeState">
+      <span class="welcome-icon">✨</span>
+      <div class="welcome-title">Введите тему и нажмите «Создать»</div>
+      <div class="welcome-sub">Claude AI сгенерирует уникальные цитаты и шутки специально для вас</div>
+    </div>
+  </div>
+
+</div>
+
+<footer>
+  <div class="footer-text">Создано с помощью <span>Claude AI</span> · SPARK ✦ 2025</div>
+</footer>
+
+<div class="toast" id="toast"></div>
+
+<script>
+let liked = new Set();
+let allCards = [];
+
+async function generate() {
+  const prompt = document.getElementById('promptInput').value.trim();
+  const type = document.getElementById('typeSelect').value;
+  const btn = document.getElementById('genBtn');
+
+  if (!prompt) {
+    shakeInput();
+    return;
+  }
+
+  btn.disabled = true;
+  document.getElementById('loadingState').classList.add('active');
+  document.getElementById('welcomeState') && (document.getElementById('welcomeState').style.display = 'none');
+  document.getElementById('results').innerHTML = '';
+  document.getElementById('errorMsg').classList.remove('active');
+
+  const loadingTexts = [
+    'Claude думает...',
+    'Ищем мудрость...',
+    'Генерируем контент...',
+    'Почти готово...'
+  ];
+  let li = 0;
+  const lt = setInterval(() => {
+    li = (li + 1) % loadingTexts.length;
+    document.getElementById('loadingText').textContent = loadingTexts[li];
+  }, 1200);
+
+  let typeInstruction = '';
+  if (type === 'quote') typeInstruction = 'Создай ТОЛЬКО цитаты (6 штук).';
+  else if (type === 'joke') typeInstruction = 'Создай ТОЛЬКО шутки (6 штук).';
+  else typeInstruction = 'Создай 4 цитаты и 4 шутки.';
+
+  const systemPrompt = `Ты генератор цитат и шуток на русском языке.
+${typeInstruction}
+Тема: "${prompt}"
+
+Отвечай ТОЛЬКО валидным JSON без каких-либо пояснений, кода, markdown или backtick-ов.
+Формат ответа — строго такой JSON-массив:
+[
+  {
+    "type": "quote",
+    "text": "текст цитаты",
+    "author": "Имя Автора или источник"
+  },
+  {
+    "type": "joke",
+    "text": "вопрос или завязка шутки",
+    "punchline": "смешная концовка"
+  }
+]
+
+Правила:
+- Цитаты: мудрые, глубокие, могут быть реальными или стилизованными. Автор обязателен.
+- Шутки: остроумные, с неожиданной концовкой. punchline — это финальная реплика/ответ.
+- Только русский язык.
+- Никакого текста вне JSON.`;
+
+  try {
+    const res = await fetch('https://api.anthropic.com/v1/messages', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        model: 'claude-sonnet-4-20250514',
+        max_tokens: 1000,
+        system: systemPrompt,
+        messages: [{ role: 'user', content: `Тема: ${prompt}` }]
+      })
+    });
+
+    clearInterval(lt);
+    document.getElementById('loadingState').classList.remove('active');
+
+    if (!res.ok) throw new Error(`API error: ${res.status}`);
+
+    const data = await res.json();
+    const raw = data.content.map(b => b.text || '').join('');
+    
+    let items;
+    try {
+      const clean = raw.replace(/```json|```/g, '').trim();
+      items = JSON.parse(clean);
+    } catch(e) {
+      // Try to extract JSON array
+      const match = raw.match(/\[[\s\S]*\]/);
+      if (match) items = JSON.parse(match[0]);
+      else throw new Error('Не удалось распарсить ответ');
+    }
+
+    allCards = items;
+    renderResults(items, prompt);
+
+  } catch(err) {
+    clearInterval(lt);
+    document.getElementById('loadingState').classList.remove('active');
+    const errEl = document.getElementById('errorMsg');
+    errEl.textContent = '⚠ Ошибка: ' + err.message;
+    errEl.classList.add('active');
+    console.error(err);
+  }
+
+  btn.disabled = false;
+}
+
+function renderResults(items, prompt) {
+  const quotes = items.filter(i => i.type === 'quote');
+  const jokes = items.filter(i => i.type === 'joke');
+  const res = document.getElementById('results');
+
+  let html = '';
+
+  if (quotes.length > 0) {
+    html += `
+      <div class="section-header">
+        <div class="section-title">Цитаты</div>
+        <div class="section-count">${quotes.length}</div>
+        <div class="section-line"></div>
+      </div>
+      <div class="cards-grid">
+        ${quotes.map((q, i) => renderQuoteCard(q, i)).join('')}
+      </div>`;
+  }
+
+  if (jokes.length > 0) {
+    html += `
+      <div class="section-header">
+        <div class="section-title">Шутки</div>
+        <div class="section-count">${jokes.length}</div>
+        <div class="section-line"></div>
+      </div>
+      <div class="cards-grid">
+        ${jokes.map((j, i) => renderJokeCard(j, i + 100)).join('')}
+      </div>`;
+  }
+
+  res.innerHTML = html;
+
+  // Stagger animation
+  res.querySelectorAll('.card-item').forEach((c, i) => {
+    c.style.animationDelay = (i * 0.06) + 's';
+  });
+}
+
+function renderQuoteCard(q, i) {
+  const id = 'q' + i;
+  return `
+    <div class="card-item quote" id="${id}">
+      <div class="card-glow"></div>
+      <div class="card-type-badge">✦ Цитата</div>
+      <div class="card-content">${escHtml(q.text)}</div>
+      ${q.author ? `<div class="card-meta">— ${escHtml(q.author)}</div>` : ''}
+      <div class="card-divider"></div>
+      <div class="card-actions">
+        <button class="act-btn" onclick="toggleLike('${id}', this)">♥ Нравится</button>
+        <button class="act-btn" onclick="copyCard('${id}', this, ${JSON.stringify(q.text + (q.author ? ' — ' + q.author : '')).replace(/'/g,"\\'")})" >⎘ Копировать</button>
+      </div>
+    </div>`;
+}
+
+function renderJokeCard(j, i) {
+  const id = 'j' + i;
+  const safe = (s) => s.replace(/\\/g,'\\\\').replace(/`/g,'\\`').replace(/\$/g,'\\$');
+  return `
+    <div class="card-item joke" id="${id}">
+      <div class="card-glow"></div>
+      <div class="card-type-badge">😄 Шутка</div>
+      <div class="card-content">${escHtml(j.text)}</div>
+      <div class="card-punchline-wrap" id="pw${id}" style="display:none;margin-bottom:16px;">
+        <div style="height:1px;background:var(--border);margin-bottom:14px;"></div>
+        <div style="color:var(--neon2);font-size:16px;line-height:1.7;font-weight:500;">${escHtml(j.punchline || '')}</div>
+      </div>
+      <div class="card-divider"></div>
+      <div class="card-actions">
+        <button class="act-btn" onclick="toggleLike('${id}', this)">♥ Нравится</button>
+        <button class="act-btn" id="rb${id}" onclick="togglePunchline('${id}')">▶ Развязка</button>
+      </div>
+    </div>`;
+}
+
+function escHtml(s) {
+  return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+function togglePunchline(id) {
+  const pw = document.getElementById('pw' + id);
+  const btn = document.getElementById('rb' + id);
+  const vis = pw.style.display === 'none';
+  pw.style.display = vis ? 'block' : 'none';
+  if (vis) {
+    pw.animate([{opacity:0,transform:'translateY(6px)'},{opacity:1,transform:'translateY(0)'}], {duration:300,easing:'ease'});
+    btn.textContent = '✕ Скрыть';
+  } else {
+    btn.textContent = '▶ Развязка';
+  }
+}
+
+function toggleLike(id, btn) {
+  if (liked.has(id)) {
+    liked.delete(id);
+    btn.classList.remove('liked');
+    btn.textContent = '♥ Нравится';
+    showToast('Убрано из избранного');
+  } else {
+    liked.add(id);
+    btn.classList.add('liked');
+    btn.textContent = '♥ В избранном';
+    showToast('Добавлено в избранное ♥');
+  }
+}
+
+function copyCard(id, btn, text) {
+  const decoded = text.replace(/\\n/g, '\n');
+  navigator.clipboard.writeText(decoded).catch(() => {});
+  btn.classList.add('copied');
+  btn.textContent = '✓ Скопировано';
+  showToast('Скопировано в буфер ⎘');
+  setTimeout(() => { btn.classList.remove('copied'); btn.textContent = '⎘ Копировать'; }, 2000);
+}
+
+function quickGen(topic) {
+  document.getElementById('promptInput').value = topic;
+  generate();
+}
+
+function shakeInput() {
+  const inp = document.getElementById('promptInput');
+  inp.style.animation = 'none';
+  inp.offsetHeight;
+  inp.style.animation = 'shake 0.4s ease';
+  inp.style.borderColor = 'var(--neon2)';
+  inp.focus();
+  setTimeout(() => { inp.style.borderColor = ''; inp.style.animation = ''; }, 600);
+}
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2500);
+}
+
+// Add shake keyframes
+const style = document.createElement('style');
+style.textContent = `@keyframes shake { 0%,100%{transform:translateX(0)} 20%,60%{transform:translateX(-6px)} 40%,80%{transform:translateX(6px)} }`;
+document.head.appendChild(style);
+</script>
+</body>
+</html>
